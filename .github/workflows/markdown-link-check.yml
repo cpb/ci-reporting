@@ -1,10 +1,17 @@
 name: Links in Markdown
 
-on: push
+# Draft PRs skip CI; agents run local verification before marking a PR ready.
+# This push-only workflow has no pull_request trigger, so it runs only on the
+# default branch.
+
+on:
+  push:
+    branches: [main]
 
 jobs:
   markdown-link-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
     - uses: actions/checkout@v2
     - uses: gaurav-nelson/github-action-markdown-link-check@v1
