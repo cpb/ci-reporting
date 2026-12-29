@@ -1,13 +1,19 @@
 name: Lint Markdown
 
-on: push
+# Draft PRs skip CI; agents run local verification before marking a PR ready.
+# This push-only workflow has no pull_request trigger, so it runs only on the
+# default branch.
+
+on:
+  push:
+    branches: [main]
 
 jobs:
   mdl:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out code
         uses: actions/checkout@v2
       - name: Run Markdown Lint
         uses: actionshub/markdownlint@2.0.2
-
